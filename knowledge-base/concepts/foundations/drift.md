@@ -1,13 +1,11 @@
 ---
 type: concept
 status: in-progress
-last-updated: 2026-05-03
 related-concepts:
   - non-determinism
   - default-closed
   - replayability
 sources:
-  - bradley-conversation
   - delegate-52
 ---
 
@@ -31,7 +29,7 @@ Trois formes principales :
 
 **Drift silencieux** : le système viole une intention sans déclencher d'erreur formelle. Aucun log n'attrape le problème, parce que techniquement aucune règle écrite n'a été cassée.
 
-Bradley : *"unmitigated drift was always the root cause"* dans tous les cas où il a aidé une équipe à diagnostiquer un échec système.
+En pratique, le drift non-maîtrisé est souvent la cause racine des échecs systèmes en gouvernance IA.
 
 ## Pourquoi c'est important pour mon projet
 
@@ -55,7 +53,6 @@ Un système de tri de CV utilise un LLM. Au début, il évalue hommes et femmes 
 - [Replayability](replayability.md) — pour pouvoir reconstituer la trajectoire qui a produit le drift
 
 ### Sources qui en parlent
-- [Conversation avec Bradley](../../sources/conversations/bradley-exchange.md)
 - [DELEGATE-52 (Microsoft Research)](../../sources/papers/delegate-52.md)
 
 ## Questions ouvertes

@@ -2,10 +2,8 @@
 type: source
 source-type: paper
 authors: [Yoonho Lee, Roshen Nair, Qizheng Zhang, Kangwook Lee, Omar Khattab, Chelsea Finn]
-date: 2026
 url: https://arxiv.org/abs/2603.28052
 status: read
-last-updated: 2026-05-03
 related-concepts:
   - drift
   - constraint-bound-execution
@@ -17,7 +15,6 @@ related-concepts:
 ## Référence
 
 - **Auteurs** : Yoonho Lee, Roshen Nair, Qizheng Zhang (Stanford), Kangwook Lee (KRAFTON), Omar Khattab (MIT), Chelsea Finn (Stanford)
-- **Date** : 2026
 - **Type** : papier + framework open source
 - **Repo** : https://github.com/stanford-iris-lab/meta-harness
 - **Project page** : https://yoonholee.com/meta-harness/
@@ -28,7 +25,7 @@ Meta-Harness est un système qui automatise l'optimisation du **harness** (le sc
 
 ## Pourquoi c'est important pour moi
 
-C'est un cas-école de **système optimisé sur des scores, pas sur des contraintes**. Pour mon projet, ça illustre exactement la frontière que Bradley pointe : *score-bound* vs *constraint-bound*.
+C'est un cas-école de **système optimisé sur des scores, pas sur des contraintes**. Pour mon projet, ça illustre exactement la frontière entre *score-bound* et *constraint-bound*.
 
 Meta-Harness optimise très bien la performance moyenne. Mais il n'offre **aucune garantie** sur :
 - Le comportement sur les edge cases
@@ -40,7 +37,7 @@ C'est utile pour la recherche et les benchmarks. Pour des systèmes régulés, c
 
 ## Points-clés
 
-- Le harness compte autant que le modèle (jusqu'à 6× de variation de performance avec le même modèle)
+- Le harness compte autant que le modèle (jusqu'à 6x de variation de performance avec le même modèle)
 - Innovation centrale : le proposer a accès au filesystem complet des tentatives précédentes
 - 82 fichiers lus en médiane par itération (contre les "summaries ou rewards" des approches précédentes)
 - Évalué avec Claude Opus 4.6 sur Terminal-Bench 2.0 et text classification
@@ -74,5 +71,4 @@ Même après optimisation, le système déployé continue de dériver à l'usage
 
 ## Liens vers d'autres sources
 
-- [Conversation avec Bradley](../conversations/bradley-exchange.md) — donne les concepts pour critiquer Meta-Harness
 - [Production LinkedIn comment](../../productions/replies/meta-harness-comment.md) — ma réponse publique

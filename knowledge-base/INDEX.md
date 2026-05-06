@@ -47,9 +47,6 @@
 - Constitutional AI (Anthropic) *(à créer)*
 - Stochastic Parrots (Bender et al.) *(à créer)*
 
-### Conversations
-- [Échange avec Bradley](sources/conversations/bradley-exchange.md) ✅
-
 ### Articles
 - *(à venir)*
 
@@ -63,7 +60,7 @@
 - [Vision actuelle](project/vision.md) ✅
 
 ## Productions
-- *(à venir : posts LinkedIn, réponses à Bradley, articles)*
+- *(à venir : posts LinkedIn, articles)*
 
 ## Learning plan
 - [Plan principal](learning-plan/main.md) ✅

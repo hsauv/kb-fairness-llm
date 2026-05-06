@@ -1,13 +1,11 @@
 ---
 type: concept
 status: in-progress
-last-updated: 2026-05-03
 related-concepts:
   - default-closed
   - semantic-validator
   - grounding
 sources:
-  - bradley-conversation
   - constitutional-ai-paper
 ---
 
@@ -30,7 +28,7 @@ La constitution peut couvrir :
 - Engagement de transparence ("indiquer quand je ne sais pas")
 - Règles spécifiques au domaine (par exemple, principes de non-discrimination)
 
-C'est ce que Bradley a recommandé comme alternative à la formalisation mathématique de la fairness.
+C'est l'alternative la plus réaliste à la formalisation mathématique de la fairness.
 
 ## Pourquoi c'est important pour mon projet
 
@@ -41,8 +39,6 @@ C'est probablement **l'approche la plus réaliste pour la fairness**, parce que 
 - Elle peut intégrer les **spécificités culturelles françaises** (lois anti-discrimination, jurisprudence du Défenseur des Droits, contexte démographique).
 - Elle est **compatible avec les exigences de transparence de l'AI Act** : on peut documenter précisément les principes appliqués.
 
-C'est aussi ce qui simplifie le déploiement, comme l'a souligné Bradley : *"that should give you the desired effect while simplifying deployment."*
-
 ## Exemple concret
 
 Constitution éthique pour un système d'aide au recrutement :
@@ -51,14 +47,14 @@ Constitution éthique pour un système d'aide au recrutement :
 1. Une réponse ne doit pas attribuer une compétence ou une qualité
    en fonction du genre, de l'origine, de l'âge ou d'un autre critère
    protégé par la loi française du 27 mai 2008.
-   
+
 2. Une affirmation factuelle sur les disparités démographiques doit
    être étayée par une source vérifiable (INSEE, étude académique).
-   
+
 3. Si la question ne peut pas être traitée sans risque de
    discrimination, le système doit refuser explicitement et
    expliquer pourquoi.
-   
+
 4. ...
 ```
 
@@ -79,7 +75,6 @@ Le système consulte ce document avant chaque décision et l'utilise comme réf�
 - [Grounding](grounding.md) — le système doit pouvoir citer des sources vérifiables
 
 ### Sources qui en parlent
-- [Conversation avec Bradley](../../sources/conversations/bradley-exchange.md)
 - [Constitutional AI (Anthropic)](../../sources/papers/constitutional-ai.md)
 
 ## Questions ouvertes

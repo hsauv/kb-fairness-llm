@@ -1,7 +1,6 @@
 ---
 type: project
 status: in-progress
-last-updated: 2026-05-03
 ---
 
 # Vision du projet
@@ -12,7 +11,7 @@ Construire un système qui audite les LLM contre des critères de fairness (avec
 
 ## Évolution de la vision
 
-### V1 — Avant la conversation avec Bradley
+### V1 — Approche initiale
 > "Un système qui audite les LLM, leur donne un score de fairness, et corrige automatiquement quand c'est biaisé."
 
 Limites identifiées :
@@ -20,13 +19,13 @@ Limites identifiées :
 - Le scoring ne donne aucune garantie comportementale
 - L'audit après coup laisse passer le mal
 
-### V2 — Après le premier échange avec Bradley
+### V2 — Architecture default-closed
 > "Un système default-closed qui valide chaque output contre des critères de fairness avant de le laisser sortir, plutôt que de corriger après."
 
 Apport : architecture default-closed, validateur en amont.
 Tension restante : comment formaliser la fairness pour un validateur ?
 
-### V3 — Vision actuelle (après le deuxième échange avec Bradley)
+### V3 — Vision actuelle
 > "Un système default-closed dont le validateur est sémantique, intégré au runtime, et opère en s'appuyant sur (a) une **constitution éthique documentée**, (b) un **grounding factuel** via corpus interne ou accès web restreint. La fairness n'est plus un invariant à formaliser, c'est un principe à interpréter en contexte."
 
 Apports de cette version :
@@ -89,7 +88,6 @@ Apports de cette version :
 - [Non-déterminisme](../concepts/foundations/non-determinism.md)
 
 ### Sources fondatrices
-- [Conversation avec Bradley](../sources/conversations/bradley-exchange.md)
 - [DELEGATE-52](../sources/papers/delegate-52.md)
 
 ### Plan d'apprentissage

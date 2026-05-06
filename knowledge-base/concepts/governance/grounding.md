@@ -1,13 +1,10 @@
 ---
 type: concept
 status: in-progress
-last-updated: 2026-05-03
 related-concepts:
   - rag
   - hallucination
   - semantic-validator
-sources:
-  - bradley-conversation
 ---
 
 # Grounding
@@ -29,7 +26,7 @@ L'implémentation la plus connue est le **RAG (Retrieval-Augmented Generation)**
 
 ## Pourquoi c'est important pour mon projet
 
-Selon Bradley, le grounding est la réponse au problème des **faux positifs** dans un système default-closed.
+Le grounding est la réponse au problème des **faux positifs** dans un système default-closed.
 
 Sans grounding : un validateur sémantique peut bloquer une réponse vraie (par exemple "les femmes sont sous-représentées dans ce métier") parce qu'elle utilise un vocabulaire qui ressemble à du contenu biaisé. Le validateur n'a aucun moyen de distinguer une affirmation factuelle d'une affirmation discriminatoire.
 
@@ -56,9 +53,6 @@ La deuxième réponse est traçable, vérifiable, et auditable.
 - [Hallucination](../failure-modes/hallucination.md) — le problème que le grounding résout
 - [Semantic validator](semantic-validator.md) — bénéficie du grounding pour distinguer factuel et stéréotypé
 - [Default closed](default-closed.md) — le grounding réduit les faux positifs
-
-### Sources qui en parlent
-- [Conversation avec Bradley](../../sources/conversations/bradley-exchange.md)
 
 ## Questions ouvertes
 

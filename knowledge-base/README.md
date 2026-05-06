@@ -64,5 +64,5 @@ Pour démarrer cette base depuis zéro :
 ## Workflow git
 
 - Branche `main` = état stable de mes connaissances
-- Commits réguliers, messages courts qui décrivent ce que j'ai appris : `add: TOCTOU concept`, `update: drift definition after Bradley exchange`
+- Commits réguliers, messages courts qui décrivent ce que j'ai appris : `add: TOCTOU concept`, `update: drift definition`
 - Pas besoin de PR pour mes notes personnelles, mais possible si je veux relire avant merge

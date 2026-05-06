@@ -1,13 +1,13 @@
 # Plan d'apprentissage : Fairness, gouvernance et audit des LLM
 
-> Document de synthèse construit à partir des échanges avec Bradley et de la recherche associée.
+> Document de synthèse construit à partir de recherches sur la gouvernance d'exécution et la fairness des LLM.
 > Objectif : comprendre en profondeur le sujet pour pouvoir construire un système d'audit de fairness pour LLM, dans le cadre de l'EU AI Act.
 
 ---
 
-## Partie 1 — Synthèse des concepts déjà rencontrés
+## Partie 1 — Synthèse des concepts fondamentaux
 
-Cette partie regroupe tout ce qui a été discuté dans les échanges avec Bradley. Elle te sert de référence quand tu butes sur un terme.
+Cette partie regroupe les concepts clés rencontrés au fil de mes recherches. Elle sert de référence rapide.
 
 ### 1.1 Le problème de fond : non-déterminisme
 
@@ -22,7 +22,7 @@ Le drift est le glissement progressif entre l'intention initiale et le comportem
 - Drift dans les chaînes multi-étapes (chaque étape introduit un petit écart, l'écart final est grand)
 - Drift silencieux (le système viole une intention sans déclencher d'erreur formelle)
 
-Bradley dit que dans tous les cas où on lui a demandé de l'aide, le drift non-maîtrisé était la cause racine.
+En pratique, le drift non-maîtrisé est souvent la cause racine des échecs systèmes en gouvernance IA.
 
 ### 1.3 Default closed (fermé par défaut)
 
@@ -30,7 +30,7 @@ Principe de sécurité emprunté à la cybersécurité. Deux philosophies oppos�
 - Default open : tout est autorisé sauf ce qui est interdit. C'est le modèle de la plupart des outils de fairness actuels (on génère, puis on mesure le biais).
 - Default closed : tout est interdit sauf ce qui est explicitement validé. Rien ne sort tant qu'un validateur n'a pas prouvé que c'est OK.
 
-Bradley insiste sur la formulation : "the validator allows access and not the other way around" — ce n'est pas le système qui demande au validateur s'il peut bloquer, c'est le validateur qui dit au système qu'il peut laisser passer.
+La formulation clé : *"the validator allows access and not the other way around"* — ce n'est pas le système qui demande au validateur s'il peut bloquer, c'est le validateur qui dit au système qu'il peut laisser passer.
 
 ### 1.4 Constraint-bound execution
 
@@ -38,13 +38,13 @@ Au lieu de demander au LLM de respecter une règle via le prompt (qui est non-fi
 
 ### 1.5 Auditabilité et replayability
 
-Quand le système échoue, on doit pouvoir reconstituer exactement ce qui s'est passé : quelle entrée, quelles décisions intermédiaires, quel chemin. Pour un système non-déterministe, cela signifie logguer l'état complet (seed, contexte, étapes, validateurs appelés), pas juste le résultat. Bradley parle de "systems that log everything but prove nothing" pour critiquer les logs qui décrivent sans démontrer.
+Quand le système échoue, on doit pouvoir reconstituer exactement ce qui s'est passé : quelle entrée, quelles décisions intermédiaires, quel chemin. Pour un système non-déterministe, cela signifie logguer l'état complet (seed, contexte, étapes, validateurs appelés), pas juste le résultat. Il faut éviter les "systems that log everything but prove nothing" — des logs qui décrivent sans démontrer.
 
 ### 1.6 Auto-correction vs blocage en amont
 
-Bradley dit que l'auto-correction est possible mais difficile, et qu'il est beaucoup plus simple de bloquer en amont. C'est confirmé par DELEGATE-52 : à chaque itération de correction, le LLM dégrade le contenu de 1 à 2,5% — sur 20 itérations, on perd 25% du document même chez les meilleurs modèles.
+L'auto-correction est possible mais difficile, et il est beaucoup plus simple de bloquer en amont. C'est confirmé par DELEGATE-52 : à chaque itération de correction, le LLM dégrade le contenu de 1 à 2,5% — sur 20 itérations, on perd 25% du document même chez les meilleurs modèles.
 
-### 1.7 Les trois pivots de la dernière réponse de Bradley
+### 1.7 Les trois pivots vers la vision actuelle
 
 **Pivot 1 — Validation sémantique dans le runtime.** Si la validation sémantique est intégrée au runtime (pas appelée en externe), la latence devient acceptable. Mais ça introduit des race conditions et le problème TOCTOU (Time-Of-Check / Time-Of-Use : ce qui est validé à T1 peut avoir changé à T2).
 
@@ -56,7 +56,7 @@ Bradley dit que l'auto-correction est possible mais difficile, et qu'il est beau
 
 ## Partie 2 — La carte complète des concepts à maîtriser
 
-Cette partie liste, par bloc thématique, tout ce que tu dois comprendre pour avoir une vision complète du domaine. Pour chaque concept, je donne une question de contrôle : si tu peux y répondre clairement, tu maîtrises.
+Cette partie liste, par bloc thématique, tout ce qu'il faut comprendre pour avoir une vision complète du domaine. Pour chaque concept, une question de contrôle : si on peut y répondre clairement, on maîtrise.
 
 ### Bloc A — Fondations LLM
 
@@ -111,7 +111,7 @@ Question de contrôle : qu'est-ce qu'un principe constitutionnel et comment le s
 **D3. Guardrails et systèmes de modération (NeMo Guardrails, Llama Guard, etc.)**
 Question de contrôle : quelle est la différence entre un guardrail au niveau prompt, au niveau output, et au niveau exécution ?
 
-**D4. Default-closed runtime (l'approche Bradley)**
+**D4. Default-closed runtime**
 Question de contrôle : comment construire un validateur qui autorise par défaut rien ?
 
 **D5. Multi-agent debate, self-consistency, chain of verification**
@@ -160,7 +160,7 @@ Question de contrôle : qu'est-ce que le testing algorithmique tel que pratiqué
 
 ## Partie 3 — Plan d'apprentissage en 6 phases
 
-Tu ne peux pas tout apprendre en parallèle. Voici un ordre qui permet à chaque étape de s'appuyer sur la précédente.
+On ne peut pas tout apprendre en parallèle. Voici un ordre qui permet à chaque étape de s'appuyer sur la précédente.
 
 ### Phase 1 — Fondations LLM (1 à 2 semaines)
 
@@ -212,8 +212,8 @@ Ressources recommandées :
 - *Constitutional AI* (Anthropic, 2022 puis versions ultérieures)
 - *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks* (Lewis et al., 2020) — papier RAG original
 - Documentation de NeMo Guardrails (NVIDIA) et Llama Guard (Meta)
-- Le papier DELEGATE-52 (Microsoft, 2026) — déjà référencé
-- Les papiers Cross-Context Review et Drift No More (déjà sortis dans la recherche que j'ai faite)
+- Le papier DELEGATE-52 (Microsoft) — déjà référencé
+- Les papiers Cross-Context Review et Drift No More
 
 Livrable personnel : produis un tableau comparatif des architectures, avec colonnes "force / faiblesse / cas d'usage / coût d'implémentation".
 
@@ -247,15 +247,15 @@ Livrable personnel : pour ton système d'audit fairness, écris un mapping artic
 
 ---
 
-## Partie 4 — Le canevas conceptuel de ton projet (état actuel)
+## Partie 4 — Le canevas conceptuel du projet (état actuel)
 
-À chaque évolution de ton projet, tu pourras revenir ici et mettre à jour. Voici l'état après les échanges avec Bradley.
+À chaque évolution du projet, revenir ici et mettre à jour.
 
-**Vision (avant Bradley)** : un système qui audite les LLM sur la fairness, leur donne un score, et corrige automatiquement.
+**Vision initiale** : un système qui audite les LLM sur la fairness, leur donne un score, et corrige automatiquement.
 
-**Vision (après Bradley, version 1)** : un système default-closed qui valide chaque output contre des critères de fairness avant de le laisser sortir, plutôt que de corriger après.
+**Vision intermédiaire** : un système default-closed qui valide chaque output contre des critères de fairness avant de le laisser sortir, plutôt que de corriger après.
 
-**Vision (après Bradley, version 2)** : un système default-closed dont le validateur est sémantique, intégré au runtime, et opère en s'appuyant sur (a) une constitution éthique documentée, (b) un grounding factuel via corpus ou accès web restreint. La fairness n'est plus un invariant à formaliser, c'est un principe à interpréter en contexte.
+**Vision actuelle** : un système default-closed dont le validateur est sémantique, intégré au runtime, et opère en s'appuyant sur (a) une constitution éthique documentée, (b) un grounding factuel via corpus ou accès web restreint. La fairness n'est plus un invariant à formaliser, c'est un principe à interpréter en contexte.
 
 **Questions encore ouvertes** :
 - Comment résoudre concrètement le problème TOCTOU dans le runtime ?
@@ -298,6 +298,6 @@ Livrable personnel : pour ton système d'audit fairness, écris un mapping artic
 
 ## Comment utiliser ce document
 
-Imprime-le ou garde-le ouvert. Coche les questions de contrôle au fur et à mesure. Reviens régulièrement sur la Partie 4 (canevas du projet) pour la mettre à jour à chaque conversation avec Bradley ou avec d'autres experts. La Partie 1 est ta référence rapide, la Partie 2 est ta carte du territoire, la Partie 3 est ton itinéraire.
+Imprime-le ou garde-le ouvert. Coche les questions de contrôle au fur et à mesure. Reviens régulièrement sur la Partie 4 (canevas du projet) pour la mettre à jour. La Partie 1 est ta référence rapide, la Partie 2 est ta carte du territoire, la Partie 3 est ton itinéraire.
 
 Tu n'as pas besoin de tout maîtriser à fond. L'objectif est d'avoir une compréhension solide des Phases 1 à 4, et une compréhension fonctionnelle des Phases 5 et 6. La maîtrise approfondie viendra avec la pratique sur ton projet.

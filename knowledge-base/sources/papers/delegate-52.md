@@ -2,10 +2,8 @@
 type: source
 source-type: paper
 authors: [Philippe Laban, Tobias Schnabel, Jennifer Neville]
-date: 2026
 url: https://github.com/microsoft/delegate-52
 status: read
-last-updated: 2026-05-03
 related-concepts:
   - drift
   - non-determinism
@@ -17,7 +15,6 @@ related-concepts:
 ## Référence
 
 - **Auteurs** : Philippe Laban, Tobias Schnabel, Jennifer Neville (Microsoft Research)
-- **Date** : 2026
 - **Type** : papier de recherche + benchmark public
 - **Repo** : https://github.com/microsoft/delegate-52
 
@@ -27,7 +24,7 @@ L'étude évalue 19 LLM sur des tâches d'édition documentaire itérative et mo
 
 ## Pourquoi c'est important pour moi
 
-C'est la **preuve empirique** de ce que Bradley dit théoriquement sur le drift. Cette étude :
+C'est la **preuve empirique** du drift théorique. Cette étude :
 
 1. Confirme que l'auto-correction itérative est intrinsèquement dégradante
 2. Donne des chiffres précis utilisables en argumentation
@@ -60,7 +57,3 @@ C'est la **preuve empirique** de ce que Bradley dit théoriquement sur le drift.
 - L'étude couvre-t-elle des cas avec grounding (RAG) ou seulement délégation directe ?
 - Quelle métrique précise est utilisée pour mesurer la "corruption" ?
 - Le drift mesuré est-il du même type que le drift en fairness, ou un type différent ?
-
-## Liens vers d'autres sources
-
-- [Conversation avec Bradley](../conversations/bradley-exchange.md) — qui prédit le résultat empirique

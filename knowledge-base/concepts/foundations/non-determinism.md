@@ -1,13 +1,10 @@
 ---
 type: concept
 status: in-progress
-last-updated: 2026-05-03
 related-concepts:
   - drift
   - constraint-bound-execution
   - replayability
-sources:
-  - bradley-conversation
 ---
 
 # Non-déterminisme
@@ -50,9 +47,6 @@ Trois réponses, trois niveaux de biais de genre différents — pour la **même
 - [Drift](drift.md) — le non-déterminisme est une cause majeure de drift
 - [Constraint-bound execution](constraint-bound-execution.md) — la réponse architecturale au non-déterminisme
 - [Replayability](replayability.md) — l'auditabilité doit composer avec le non-déterminisme
-
-### Sources qui en parlent
-- [Conversation avec Bradley](../../sources/conversations/bradley-exchange.md)
 
 ## Questions ouvertes
 
